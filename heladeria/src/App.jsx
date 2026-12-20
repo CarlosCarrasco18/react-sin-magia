@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import Panel from "./components/Panel.jsx";
@@ -18,10 +18,6 @@ const filterOptions = {
     label: "Solo agotados",
     test: (menuItem) => !menuItem.inStock,
   },
-  cheap: {
-    label: "Hasta $1,50",
-    test: (menuItem) => menuItem.price <= 1.5,
-  },
 };
 
 const App = () => {
@@ -37,6 +33,15 @@ const App = () => {
   };
 
   const visibleItems = menuItems.filter(filterOptions[filter].test);
+
+  const availableCount = menuItems.filter(
+    (menuItem) => menuItem.inStock
+  ).length;
+
+  useEffect(() => {
+    document.title =
+      `${visibleItems.length} de ${menuItems.length} visibles · Disponibles: ${availableCount} · La Heladería`;
+  }, [visibleItems.length, menuItems.length, availableCount]);
 
   return (
     <>
