@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
-import Menu from "./components/Menu.jsx";
+import Panel from "./components/Panel.jsx";
 import MenuItem from "./components/MenuItem.jsx";
 
 const menuItemInicial = {
@@ -18,21 +18,19 @@ const menuItemInicial = {
 
 const App = () => {
   const [menuItem, setMenuItem] = useState(menuItemInicial);
-  const [avisos, setAvisos] = useState(0);
 
   const handleSoldOut = () => {
     setMenuItem({ ...menuItem, inStock: false });
-    setAvisos(avisos + 1);
   };
 
   return (
     <>
       <main>
-        <Header avisos={avisos} />
+        <Header />
 
-        <Menu>
+        <Panel title="Sabores de hoy">
           <MenuItem menuItem={menuItem} onSoldOut={handleSoldOut} />
-        </Menu>
+        </Panel>
       </main>
 
       <Footer />
