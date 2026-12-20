@@ -1,3 +1,5 @@
+import StockStatus from "./StockStatus.jsx";
+
 const formatPrice = (price) =>
   new Intl.NumberFormat("es-EC", {
     style: "currency",
@@ -11,9 +13,7 @@ const MenuItem = ({ menuItem, onSoldOut }) => (
     <p className="menu-item-description">{menuItem.description}</p>
     <p className="menu-item-price">{formatPrice(menuItem.price)}</p>
 
-    <p className="menu-item-stock" aria-live="polite">
-      {menuItem.inStock ? "Disponible hoy" : "Agotado"}
-    </p>
+    <StockStatus inStock={menuItem.inStock} quantity={menuItem.quantity} />
 
     <button type="button" onClick={onSoldOut} disabled={!menuItem.inStock}>
       Marcar como agotado
