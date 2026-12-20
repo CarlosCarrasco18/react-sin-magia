@@ -3,21 +3,10 @@ import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import Panel from "./components/Panel.jsx";
 import MenuItem from "./components/MenuItem.jsx";
-
-const menuItemInicial = {
-  id: 1,
-  iceCream: {
-    id: 3,
-    name: "Mora silvestre",
-    imagePath: "/images/mora.svg",
-  },
-  price: 1.5,
-  description: "",
-  inStock: true,
-};
+import menuItems from "./data/menu.js";
 
 const App = () => {
-  const [menuItem, setMenuItem] = useState(menuItemInicial);
+  const [menuItem, setMenuItem] = useState(menuItems[0]);
 
   const handleSoldOut = () => {
     setMenuItem({ ...menuItem, inStock: false });
