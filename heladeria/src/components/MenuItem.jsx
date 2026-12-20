@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const formatPrice = (price) =>
   new Intl.NumberFormat("es-EC", {
     style: "currency",
@@ -5,12 +7,12 @@ const formatPrice = (price) =>
   }).format(price);
 
 const MenuItem = ({ menuItem }) => {
-  const handleSoldOut = () => {
-    console.log(`Se marcó como agotado: ${menuItem.iceCream.name}`);
-  };
+  const [soldOut, setSoldOut] = useState(!menuItem.inStock);
+  const [veces, setVeces] = useState(0);
 
-  const handleViewDetails = () => {
-    console.log(`Ficha del ítem: ${menuItem.id}`);
+  const handleSoldOut = () => {
+    setSoldOut(true);
+    setVeces(veces + 1);
   };
 
   return (
@@ -19,15 +21,16 @@ const MenuItem = ({ menuItem }) => {
       <h3 id={`menu-item-${menuItem.id}-name`}>{menuItem.iceCream.name}</h3>
       <p className="menu-item-description">{menuItem.description}</p>
       <p className="menu-item-price">{formatPrice(menuItem.price)}</p>
-      <p className="menu-item-stock">{menuItem.inStock ? "Disponible hoy" : "Agotado"}</p>
 
-      <button type="button" onClick={handleSoldOut}>
+      <p className="menu-item-stock" aria-live="polite">
+        {soldOut ? "Agotado" : "Disponible hoy"}
+      </p>
+
+      <button type="button" onClick={handleSoldOut} disabled={soldOut}>
         Marcar como agotado
       </button>
 
-      <button type="button" onClick={handleViewDetails}>
-        Ver ficha
-      </button>
+      <p>Veces pulsado: {veces}</p>
     </article>
   );
 };
