@@ -30,6 +30,9 @@ const App = () => {
   });
   const [filter, setFilter] = useState("all");
   const [saveMessage, setSaveMessage] = useState("");
+  const [secondsSinceSave, setSecondsSinceSave] = useState(null);
+  const hasSaved = secondsSinceSave !== null;
+  const isCounting = hasSaved && secondsSinceSave < 60;
 
   const handleSoldOut = (id) => {
     setMenuItems(
@@ -43,6 +46,7 @@ const App = () => {
   const handleSave = () => {
     localStorage.setItem("heladeria-menu", JSON.stringify(menuItems));
     setSaveMessage("Menú guardado.");
+    setSecondsSinceSave(0);
   };
 
   const visibleItems = menuItems.filter(filterOptions[filter].test);
@@ -59,7 +63,6 @@ const App = () => {
     const handleStorage = (event) => {
       if (event.key === "heladeria-menu" && event.newValue != null) {
         setMenuItems(JSON.parse(event.newValue));
-        setSaveMessage("Menú actualizado desde otra pestaña.");
       }
     };
 
@@ -69,6 +72,20 @@ const App = () => {
       window.removeEventListener("storage", handleStorage);
     };
   }, []);
+
+  useEffect(() => {
+    if (!isCounting) {
+      return;
+    }
+
+    const intervalId = setInterval(() => {
+      setSecondsSinceSave((seconds) => seconds + 1);
+    }, 1000);
+
+    return () => {
+      clearInterval(intervalId);
+    };
+  }, [isCounting]);
 
   return (
     <>
@@ -109,6 +126,13 @@ const App = () => {
             Guardar el menú
           </button>
           <p aria-live="polite">{saveMessage}</p>
+          {hasSaved && (
+            <p>
+              {isCounting
+                ? `Guardado hace ${secondsSinceSave} s.`
+                : "Guardado hace más de un minuto."}
+            </p>
+          )}
         </Panel>
       </main>
 
