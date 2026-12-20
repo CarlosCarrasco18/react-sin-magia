@@ -20,12 +20,16 @@ const filterOptions = {
   },
 };
 
-const buildTitle = (available, total) =>
-  `Disponibles: ${available} de ${total} · La Heladería`;
-
 const App = () => {
-  const [menuItems, setMenuItems] = useState(initialMenuItems);
+  const [menuItems, setMenuItems] = useState(() => {
+    const savedMenu = localStorage.getItem("heladeria-menu");
+    if (savedMenu != null) {
+      return JSON.parse(savedMenu);
+    }
+    return initialMenuItems;
+  });
   const [filter, setFilter] = useState("all");
+  const [saveMessage, setSaveMessage] = useState("");
 
   const handleSoldOut = (id) => {
     setMenuItems(
@@ -33,6 +37,12 @@ const App = () => {
         menuItem.id === id ? { ...menuItem, inStock: false } : menuItem
       )
     );
+    setSaveMessage("");
+  };
+
+  const handleSave = () => {
+    localStorage.setItem("heladeria-menu", JSON.stringify(menuItems));
+    setSaveMessage("Menú guardado.");
   };
 
   const visibleItems = menuItems.filter(filterOptions[filter].test);
@@ -41,11 +51,13 @@ const App = () => {
     (menuItem) => menuItem.inStock
   ).length;
 
-  const total = menuItems.length;
+  useEffect(() => {
+    document.title = `Disponibles: ${availableCount} · La Heladería`;
+  }, [availableCount]);
 
   useEffect(() => {
-    document.title = buildTitle(availableCount, total);
-  }, [availableCount, total]);
+    localStorage.setItem("heladeria-menu", JSON.stringify(menuItems));
+  }, [menuItems]);
 
   return (
     <>
@@ -81,6 +93,11 @@ const App = () => {
               </li>
             ))}
           </ul>
+
+          <button type="button" onClick={handleSave}>
+            Guardar el menú
+          </button>
+          <p aria-live="polite">{saveMessage}</p>
         </Panel>
       </main>
 
