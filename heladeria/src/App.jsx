@@ -56,8 +56,19 @@ const App = () => {
   }, [availableCount]);
 
   useEffect(() => {
-    localStorage.setItem("heladeria-menu", JSON.stringify(menuItems));
-  }, [menuItems]);
+    const handleStorage = (event) => {
+      if (event.key === "heladeria-menu" && event.newValue != null) {
+        setMenuItems(JSON.parse(event.newValue));
+        setSaveMessage("Menú actualizado desde otra pestaña.");
+      }
+    };
+
+    window.addEventListener("storage", handleStorage);
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+    };
+  }, []);
 
   return (
     <>
