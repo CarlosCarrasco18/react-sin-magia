@@ -3,13 +3,17 @@ import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import Panel from "./components/Panel.jsx";
 import MenuItem from "./components/MenuItem.jsx";
-import menuItems from "./data/menu.js";
+import initialMenuItems from "./data/menu.js";
 
 const App = () => {
-  const [menuItem, setMenuItem] = useState(menuItems[0]);
+  const [menuItems, setMenuItems] = useState(initialMenuItems);
 
-  const handleSoldOut = () => {
-    setMenuItem({ ...menuItem, inStock: false });
+  const handleSoldOut = (id) => {
+    setMenuItems(
+      menuItems.map((menuItem) =>
+        menuItem.id === id ? { ...menuItem, inStock: false } : menuItem
+      )
+    );
   };
 
   return (
@@ -18,7 +22,16 @@ const App = () => {
         <Header />
 
         <Panel title="Sabores de hoy">
-          <MenuItem menuItem={menuItem} onSoldOut={handleSoldOut} />
+          <ul className="menu-list">
+            {menuItems.map((menuItem) => (
+              <li key={menuItem.id}>
+                <MenuItem
+                  menuItem={menuItem}
+                  onSoldOut={() => handleSoldOut(menuItem.id)}
+                />
+              </li>
+            ))}
+          </ul>
         </Panel>
       </main>
 
