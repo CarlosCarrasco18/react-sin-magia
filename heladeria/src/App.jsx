@@ -7,6 +7,7 @@ import initialMenuItems from "./data/menu.js";
 
 const App = () => {
   const [menuItems, setMenuItems] = useState(initialMenuItems);
+  const [showAll, setShowAll] = useState(true);
 
   const handleSoldOut = (id) => {
     setMenuItems(
@@ -16,14 +17,40 @@ const App = () => {
     );
   };
 
+  const visibleItems = menuItems.filter(
+    (menuItem) => showAll || menuItem.inStock
+  );
+
   return (
     <>
       <main>
         <Header />
 
         <Panel title="Sabores de hoy">
+          <fieldset>
+            <legend>Mostrar</legend>
+            <button
+              type="button"
+              aria-pressed={showAll}
+              onClick={() => setShowAll(true)}
+            >
+              Todos los sabores
+            </button>
+            <button
+              type="button"
+              aria-pressed={!showAll}
+              onClick={() => setShowAll(false)}
+            >
+              Solo disponibles
+            </button>
+          </fieldset>
+
+          <p aria-live="polite">
+            Mostrando {visibleItems.length} de {menuItems.length} sabores
+          </p>
+
           <ul className="menu-list">
-            {menuItems.map((menuItem) => (
+            {visibleItems.map((menuItem) => (
               <li key={menuItem.id}>
                 <MenuItem
                   menuItem={menuItem}
@@ -32,6 +59,8 @@ const App = () => {
               </li>
             ))}
           </ul>
+
+          {visibleItems.length === 0 && <p>No quedan sabores disponibles</p>}
         </Panel>
       </main>
 
