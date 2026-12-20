@@ -12,7 +12,7 @@ const menuItemInicial = {
     imagePath: "/images/mora.svg",
   },
   price: 1.5,
-  description: "Mora de Ambato con un toque de limón.",
+  description: "",
   inStock: true,
 };
 
