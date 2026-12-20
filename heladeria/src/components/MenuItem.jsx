@@ -16,7 +16,11 @@ const MenuItem = ({ menuItem, onSoldOut }) => (
     <StockStatus inStock={menuItem.inStock} />
 
     {menuItem.inStock && (
-      <button type="button" onClick={onSoldOut}>
+      <button
+        type="button"
+        onClick={onSoldOut}
+        aria-describedby={`menu-item-${menuItem.id}-name`}
+      >
         Marcar como agotado
       </button>
     )}
