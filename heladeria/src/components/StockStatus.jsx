@@ -1,25 +1,7 @@
-const StockStatus = ({ inStock, quantity }) => {
-  if (inStock && quantity < 5) {
-    return (
-      <p className="menu-item-stock" aria-live="polite">
-        Quedan pocas unidades
-      </p>
-    );
-  }
-
-  if (inStock) {
-    return (
-      <p className="menu-item-stock" aria-live="polite">
-        Disponible hoy
-      </p>
-    );
-  }
-
-  return (
-    <p className="menu-item-stock" aria-live="polite">
-      Agotado
-    </p>
-  );
-};
+const StockStatus = ({ inStock }) => (
+  <p className="menu-item-stock" aria-live="polite">
+    {inStock ? "Disponible hoy" : <strong>Agotado</strong>}
+  </p>
+);
 
 export default StockStatus;
