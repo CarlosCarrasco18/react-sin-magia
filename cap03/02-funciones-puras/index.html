@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>La Heladería</title>
+  </head>
+  <body>
+    <script>
+      const menuItem = {
+        id: 1,
+        iceCream: {
+          id: 3,
+          name: "Mora silvestre",
+          imagePath: "images/mora.svg",
+        },
+        price: 1.5,
+        description: "Mora de Ambato con un toque de limón.",
+        inStock: true,
+      };
+
+      const formatPrice = (price) =>
+        new Intl.NumberFormat("es-EC", {
+          style: "currency",
+          currency: "USD",
+        }).format(price);
+
+      console.log(formatPrice(1.5));
+      console.log(formatPrice(1.5));
+
+      let taxRate = 0.12;
+
+      const priceWithTax = (price) => price * (1 + taxRate);
+
+      console.log(formatPrice(priceWithTax(1.5)));
+      taxRate = 0.15;
+      console.log(formatPrice(priceWithTax(1.5)));
+
+      const applyDiscount = (item, percent) => {
+        item.price = item.price * (1 - percent);
+        return item;
+      };
+
+      console.log(formatPrice(menuItem.price));
+
+      const enOferta = applyDiscount(menuItem, 0.2);
+
+      console.log(formatPrice(enOferta.price));
+      console.log(formatPrice(menuItem.price));
+
+      const withDiscount = (item, percent) => ({
+        ...item,
+        price: item.price * (1 - percent),
+      });
+
+      const rebajado = withDiscount(menuItem, 0.2);
+
+      console.log(formatPrice(rebajado.price));
+      console.log(formatPrice(menuItem.price));
+
+      console.log(rebajado === menuItem);
+      console.log(rebajado.iceCream === menuItem.iceCream);
+
+      const menu = [menuItem];
+
+      const addItem = (menu, item) => {
+        menu.push(item);
+        return menu;
+      };
+
+      const withItem = (menu, item) => [...menu, item];
+
+      addItem(menu, rebajado);
+      withItem(menu, rebajado);
+
+      console.log(menu.length);
+    </script>
+  </body>
+</html>
