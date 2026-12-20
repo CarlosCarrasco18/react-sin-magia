@@ -5,9 +5,28 @@ import Panel from "./components/Panel.jsx";
 import MenuItem from "./components/MenuItem.jsx";
 import initialMenuItems from "./data/menu.js";
 
+const filterOptions = {
+  all: {
+    label: "Todos los sabores",
+    test: () => true,
+  },
+  available: {
+    label: "Solo disponibles",
+    test: (menuItem) => menuItem.inStock,
+  },
+  soldOut: {
+    label: "Solo agotados",
+    test: (menuItem) => !menuItem.inStock,
+  },
+  cheap: {
+    label: "Hasta $1,50",
+    test: (menuItem) => menuItem.price <= 1.5,
+  },
+};
+
 const App = () => {
   const [menuItems, setMenuItems] = useState(initialMenuItems);
-  const [showAll, setShowAll] = useState(true);
+  const [filter, setFilter] = useState("all");
 
   const handleSoldOut = (id) => {
     setMenuItems(
@@ -17,9 +36,7 @@ const App = () => {
     );
   };
 
-  const visibleItems = menuItems.filter(
-    (menuItem) => showAll || menuItem.inStock
-  );
+  const visibleItems = menuItems.filter(filterOptions[filter].test);
 
   return (
     <>
@@ -29,20 +46,16 @@ const App = () => {
         <Panel title="Sabores de hoy">
           <fieldset>
             <legend>Mostrar</legend>
-            <button
-              type="button"
-              aria-pressed={showAll}
-              onClick={() => setShowAll(true)}
-            >
-              Todos los sabores
-            </button>
-            <button
-              type="button"
-              aria-pressed={!showAll}
-              onClick={() => setShowAll(false)}
-            >
-              Solo disponibles
-            </button>
+            {Object.entries(filterOptions).map(([key, option]) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={filter === key}
+                onClick={() => setFilter(key)}
+              >
+                {option.label}
+              </button>
+            ))}
           </fieldset>
 
           <p aria-live="polite">
@@ -59,8 +72,6 @@ const App = () => {
               </li>
             ))}
           </ul>
-
-          {visibleItems.length === 0 && <p>No quedan sabores disponibles</p>}
         </Panel>
       </main>
 
