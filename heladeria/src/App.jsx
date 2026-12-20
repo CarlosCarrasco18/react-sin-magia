@@ -2,7 +2,6 @@ import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import Menu from "./components/Menu.jsx";
 import MenuItem from "./components/MenuItem.jsx";
-import Aviso from "./components/Aviso.jsx";
 
 const menuItem = {
   id: 1,
@@ -22,9 +21,7 @@ const App = () => (
       <Header />
 
       <Menu>
-        <Aviso>
-          <MenuItem menuItem={menuItem} />
-        </Aviso>
+        <MenuItem menuItem={menuItem} />
       </Menu>
     </main>
 
