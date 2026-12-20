@@ -20,6 +20,9 @@ const filterOptions = {
   },
 };
 
+const buildTitle = (available, total) =>
+  `Disponibles: ${available} de ${total} · La Heladería`;
+
 const App = () => {
   const [menuItems, setMenuItems] = useState(initialMenuItems);
   const [filter, setFilter] = useState("all");
@@ -38,10 +41,11 @@ const App = () => {
     (menuItem) => menuItem.inStock
   ).length;
 
+  const total = menuItems.length;
+
   useEffect(() => {
-    document.title =
-      `${visibleItems.length} de ${menuItems.length} visibles · Disponibles: ${availableCount} · La Heladería`;
-  }, [visibleItems.length, menuItems.length, availableCount]);
+    document.title = buildTitle(availableCount, total);
+  }, [availableCount, total]);
 
   return (
     <>
